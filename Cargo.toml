@@ -1,0 +1,20 @@
+[package]
+name = "foundry-qr"
+version = "0.1.0"
+edition = "2021"
+description = "From-scratch QR Code encoder (GF(256) + Reed-Solomon, byte mode, versions 1-10) — pure Rust, zero deps, compiles to WebAssembly. Part of the Foundry Tools engines."
+authors = ["Ross Ward"]
+license = "MIT"
+repository = "https://github.com/Ross-Ward/foundry-qr"
+keywords = ["qr", "qrcode", "reed-solomon", "wasm", "barcode"]
+categories = ["encoding", "wasm"]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "0.2"
+
+[profile.release]
+opt-level = "s"
+lto = true
